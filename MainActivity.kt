@@ -1,4 +1,3 @@
-package com.example.screenmirror
 
 import android.app.Activity
 import android.content.Intent
@@ -18,7 +17,10 @@ class MainActivity : AppCompatActivity() {
                 action = ScreenMirroringService.ACTION_START
                 putExtra(ScreenMirroringService.EXTRA_RESULT_CODE, result.resultCode)
                 putExtra(ScreenMirroringService.EXTRA_RESULT_DATA, result.data)
-                putExtra(ScreenMirroringService.EXTRA_SIGNALING_URL, "wss://your-signaling-server.example/ws")
+                putExtra(
+                    ScreenMirroringService.EXTRA_SIGNALING_URL,
+                    "https://droid-mirror-1.onrender.com"
+                )
             }
             ContextCompat.startForegroundService(this, serviceIntent)
         }

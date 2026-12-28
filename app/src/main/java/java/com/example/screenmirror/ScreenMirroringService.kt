@@ -323,3 +323,4 @@ class ScreenMirroringService : Service() {
             Log.e(TAG, "SDP set failure: $error")
         }
     }
+}

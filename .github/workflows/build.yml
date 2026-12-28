@@ -1,4 +1,3 @@
-name: Build Android APK
 
 on:
   push:
@@ -18,11 +17,14 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
       - name: Build APK
         run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
+          name: app-bug
           path: app/build/outputs/apk/debug/app-debug.apk

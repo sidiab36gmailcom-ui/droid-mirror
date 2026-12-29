@@ -34,6 +34,16 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+            runOnUiThread {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle("خطأ")
+                    .setMessage(throwable.stackTraceToString())
+                    .setPositiveButton("حسناً", null)
+                    .show()
+            }
+        }
+
         val start = Button(this).apply {
             text = "بدء المشاركة"
             setOnClickListener {

@@ -124,7 +124,6 @@ class ScreenMirroringService : Service() {
         initWebRtc()
 
         mediaProjection = mediaProjectionManager?.getMediaProjection(resultCode, resultData)
-        mediaProjection?.registerCallback(projectionCallback, mainHandler)
 
         val metrics = getDisplayMetrics()
         val width = metrics.widthPixels
